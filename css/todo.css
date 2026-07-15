@@ -1,0 +1,750 @@
+/* ==========================
+   TechNova Solution
+   Todo Page
+========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f4f7fb;
+    color:#222;
+}
+
+/* ==========================
+        Navbar
+========================== */
+
+.navbar{
+    width:100%;
+    background:#fff;
+    padding:18px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 2px 10px rgba(0,0,0,.08);
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:#2563eb;
+    font-size:24px;
+    font-weight:600;
+}
+
+.logo i{
+    font-size:28px;
+}
+
+.navbar ul{
+    display:flex;
+    list-style:none;
+    gap:30px;
+}
+
+.navbar ul li a{
+    text-decoration:none;
+    color:#333;
+    font-weight:500;
+    transition:.3s;
+}
+
+.navbar ul li a:hover,
+.navbar ul li a.active{
+    color:#2563eb;
+}
+
+/* ==========================
+        Heading
+========================== */
+
+.heading{
+    text-align:center;
+    margin:45px 20px 30px;
+}
+
+.heading h1{
+    color:#1e3a8a;
+    font-size:38px;
+    margin-bottom:10px;
+}
+
+.heading p{
+    color:#666;
+}
+
+/* ==========================
+      Todo Container
+========================== */
+
+.todo-container{
+    display:flex;
+    justify-content:center;
+    padding:20px;
+}
+
+.todo-box{
+    width:700px;
+    max-width:95%;
+    background:#fff;
+    border-radius:15px;
+    padding:30px;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+/* ==========================
+        Input
+========================== */
+
+.input-area{
+    display:flex;
+    gap:10px;
+    margin-bottom:25px;
+}
+
+.input-area input{
+    flex:1;
+    padding:15px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    font-size:16px;
+    outline:none;
+}
+
+.input-area input:focus{
+    border-color:#2563eb;
+}
+
+.input-area button{
+    padding:15px 22px;
+    background:#2563eb;
+    color:#fff;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    transition:.3s;
+    font-size:15px;
+}
+
+.input-area button:hover{
+    background:#1d4ed8;
+}
+
+/* ==========================
+         Filters
+========================== */
+
+.filters{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin-bottom:25px;
+    flex-wrap:wrap;
+}
+
+.filter-btn{
+    padding:10px 20px;
+    border:none;
+    background:#eef3ff;
+    color:#2563eb;
+    border-radius:6px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.filter-btn.active,
+.filter-btn:hover{
+    background:#2563eb;
+    color:#fff;
+}
+
+/* ==========================
+        Task List
+========================== */
+
+#taskList{
+    list-style:none;
+}
+
+.task-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px;
+    margin-bottom:12px;
+    border-radius:8px;
+    background:#f8fafc;
+    border-left:5px solid #2563eb;
+}
+
+.task-item.completed span{
+    text-decoration:line-through;
+    color:#888;
+}
+
+.task-actions{
+    display:flex;
+    gap:10px;
+}
+
+.task-actions button{
+    border:none;
+    cursor:pointer;
+    padding:8px 10px;
+    border-radius:6px;
+    color:#fff;
+}
+
+.complete-btn{
+    background:#16a34a;
+}
+
+.edit-btn{
+    background:#f59e0b;
+}
+
+.delete-btn{
+    background:#dc2626;
+}
+
+/* ==========================
+      Footer Section
+========================== */
+
+.todo-footer{
+    margin-top:25px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.todo-footer span{
+    font-weight:600;
+}
+
+#clearCompleted{
+    background:#dc2626;
+    color:#fff;
+    border:none;
+    padding:12px 18px;
+    border-radius:8px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+#clearCompleted:hover{
+    background:#b91c1c;
+}
+
+/* ==========================
+        Footer
+========================== */
+
+footer{
+    margin-top:50px;
+    background:#1e3a8a;
+    color:#fff;
+    text-align:center;
+    padding:18px;
+}
+
+/* ==========================
+      Responsive
+========================== */
+
+@media(max-width:768px){
+
+    .navbar{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    .navbar ul{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:18px;
+    }
+
+    .heading h1{
+        font-size:30px;
+    }
+
+    .input-area{
+        flex-direction:column;
+    }
+
+    .input-area button{
+        width:100%;
+    }
+
+    .task-item{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:15px;
+    }
+
+    .task-actions{
+        width:100%;
+        justify-content:flex-end;
+    }
+
+    .todo-footer{
+        flex-direction:column;
+    }
+
+}
+/* ==========================================
+   Todo Dashboard Upgrade
+========================================== */
+
+/* Statistics */
+
+.stats-section{
+    width:90%;
+    max-width:1100px;
+    margin:30px auto;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.stats-card{
+    background:#fff;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.stats-card:hover{
+    transform:translateY(-6px);
+}
+
+.stats-card i{
+    font-size:32px;
+    color:#2563eb;
+    margin-bottom:10px;
+}
+
+.stats-card h2{
+    color:#1e3a8a;
+    font-size:30px;
+}
+
+.stats-card p{
+    color:#666;
+    margin-top:6px;
+}
+
+/* Progress */
+
+.progress-section{
+    width:90%;
+    max-width:1100px;
+    margin:20px auto 35px;
+}
+
+.progress-bar{
+    width:100%;
+    height:12px;
+    background:#e5e7eb;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+#progressFill{
+    width:0%;
+    height:100%;
+    background:#2563eb;
+    transition:.4s;
+}
+
+#progressText{
+    text-align:center;
+    margin-top:10px;
+    color:#555;
+    font-weight:600;
+}
+
+/* Search */
+
+.search-area{
+    margin-bottom:20px;
+}
+
+#searchTask{
+    width:100%;
+    padding:14px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    outline:none;
+    font-size:16px;
+}
+
+#searchTask:focus{
+    border-color:#2563eb;
+}
+
+/* Input Area */
+
+.input-area{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr auto;
+    gap:12px;
+    margin-bottom:25px;
+}
+
+.input-area select,
+.input-area input[type="date"]{
+    padding:14px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    font-size:15px;
+}
+
+/* Task Info */
+
+.task-info h3{
+    margin-bottom:10px;
+    color:#1e3a8a;
+}
+
+.task-info p{
+    margin:6px 0;
+    color:#555;
+}
+
+/* Priority */
+
+.priority{
+    padding:4px 10px;
+    border-radius:20px;
+    color:#fff;
+    font-size:13px;
+    font-weight:600;
+}
+
+.priority.high{
+    background:#dc2626;
+}
+
+.priority.medium{
+    background:#f59e0b;
+}
+
+.priority.low{
+    background:#16a34a;
+}
+
+/* Footer Buttons */
+
+.footer-buttons{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+/* Empty State */
+
+.empty-state{
+    display:none;
+    text-align:center;
+    padding:40px 20px;
+}
+
+.empty-state i{
+    font-size:60px;
+    color:#94a3b8;
+    margin-bottom:15px;
+}
+
+.empty-state h3{
+    color:#1e3a8a;
+    margin-bottom:10px;
+}
+
+.empty-state p{
+    color:#666;
+}
+
+/* Toast */
+
+.toast{
+    position:fixed;
+    right:30px;
+    bottom:30px;
+    background:#1e3a8a;
+    color:#fff;
+    padding:14px 22px;
+    border-radius:8px;
+    opacity:0;
+    visibility:hidden;
+    transition:.3s;
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+    z-index:1000;
+}
+
+.toast.show{
+    opacity:1;
+    visibility:visible;
+}
+
+/* Responsive */
+
+@media(max-width:900px){
+
+    .stats-section{
+        grid-template-columns:1fr;
+    }
+
+    .input-area{
+        grid-template-columns:1fr;
+    }
+
+    .footer-buttons{
+        width:100%;
+        justify-content:center;
+    }
+
+}
+
+@media(max-width:768px){
+
+    .todo-footer{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .task-actions{
+        width:100%;
+        justify-content:flex-end;
+    }
+
+}
+/* ==========================
+      Better Dark Mode
+========================== */
+
+body.dark{
+
+    background:#0f172a;
+    color:#f8fafc;
+
+}
+
+/* Cards */
+
+body.dark .weather-card,
+body.dark .todo-box,
+body.dark .stats-card,
+body.dark .history-box,
+body.dark .detail{
+
+    background:#1e293b;
+    color:#f8fafc;
+
+}
+
+/* Headings */
+
+body.dark h1,
+body.dark h2,
+body.dark h3,
+body.dark h4,
+body.dark h5,
+body.dark h6{
+
+    color:#ffffff !important;
+
+}
+
+/* Paragraphs */
+
+body.dark p,
+body.dark span,
+body.dark strong,
+body.dark small,
+body.dark label{
+
+    color:#e2e8f0 !important;
+
+}
+
+/* Navbar */
+
+body.dark .navbar{
+
+    background:#1e293b;
+
+}
+
+body.dark .navbar a{
+
+    color:#f8fafc;
+
+}
+
+body.dark .navbar a:hover,
+body.dark .navbar a.active{
+
+    color:#60a5fa;
+
+}
+
+/* Inputs */
+
+body.dark input,
+body.dark textarea,
+body.dark select{
+
+    background:#334155;
+    color:#ffffff;
+    border:1px solid #475569;
+
+}
+
+body.dark input::placeholder{
+
+    color:#cbd5e1;
+
+}
+
+/* Buttons */
+
+body.dark button{
+
+    color:#fff;
+
+}
+
+/* Detail Boxes */
+
+body.dark .detail span{
+
+    color:#cbd5e1 !important;
+
+}
+
+body.dark .detail strong{
+
+    color:#ffffff !important;
+
+}
+
+/* Footer */
+
+body.dark footer{
+
+    background:#020617;
+    color:#fff;
+
+}
+
+/* Empty State */
+
+body.dark .empty-state i{
+
+    color:#94a3b8;
+
+}
+
+/* Todo Task */
+
+body.dark .task-item{
+
+    background:#334155;
+    color:#fff;
+
+}
+
+body.dark .task-info p,
+body.dark .task-info h3{
+
+    color:#fff !important;
+
+}
+
+/* Search History Buttons */
+
+body.dark .history-list button{
+
+    background:#334155;
+    color:#fff;
+
+}
+
+body.dark .history-list button:hover{
+
+    background:#2563eb;
+
+}
+
+/* Scrollbar */
+
+body.dark::-webkit-scrollbar-track{
+
+    background:#1e293b;
+
+}
+
+body.dark::-webkit-scrollbar-thumb{
+
+    background:#60a5fa;
+
+}
+/* Dark Card Fix */
+
+body.dark .card,
+body.dark .weather-card,
+body.dark .todo-box,
+body.dark .stats-card,
+body.dark .history-box{
+
+    background:#1e293b !important;
+    color:#ffffff !important;
+
+}
+
+body.dark .card p,
+body.dark .weather-card p,
+body.dark .todo-box p,
+body.dark .stats-card p,
+body.dark .history-box p{
+
+    color:#cbd5e1 !important;
+
+}
+
+body.dark .card h1,
+body.dark .card h2,
+body.dark .card h3{
+
+    color:#ffffff !important;
+
+}
+#bgVideo{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:-2;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.25);
+    z-index:-1;
+}

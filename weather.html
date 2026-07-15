@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Weather Dashboard | TechNova Solution</title>
+
+    <link rel="stylesheet" href="css/weather.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+<video id="bgVideo" autoplay muted loop playsinline>
+    <source src="videos/clear.mp4" type="video/mp4">
+</video>
+    <!-- =========================
+            Navbar
+    ========================== -->
+
+    <header>
+
+        <nav class="navbar">
+
+            <div class="logo">
+
+                <i class="fa-solid fa-cloud-sun"></i>
+
+                <span>TechNova Solution</span>
+
+            </div>
+
+            <ul>
+
+                <li><a href="index.html">Home</a></li>
+
+                <li><a href="weather.html" class="active">Weather</a></li>
+
+                <li><a href="todo.html">Todo</a></li>
+
+            </ul>
+            <button id="themeToggle">
+
+    <i class="fa-solid fa-moon"></i>
+
+</button>
+        </nav>
+
+    </header>
+
+    <!-- =========================
+            Heading
+    ========================== -->
+
+    <section class="heading">
+
+        <h1>Weather Dashboard</h1>
+
+        <p>
+
+            Get accurate live weather information for any city around the world.
+
+        </p>
+
+    </section>
+
+    <!-- =========================
+        Date & Time
+    ========================== -->
+
+    <section class="date-time">
+
+        <h3 id="currentDate">
+
+            Wednesday, 15 July 2026
+
+        </h3>
+
+        <p id="currentTime">
+
+            08:00 PM
+
+        </p>
+
+    </section>
+
+    <!-- =========================
+        Search Section
+    ========================== -->
+
+    <section class="search-section">
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="cityInput"
+                placeholder="Enter City Name">
+
+            <button id="searchBtn">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                Search
+
+            </button>
+
+            <button id="locationBtn">
+
+                <i class="fa-solid fa-location-crosshairs"></i>
+
+                My Location
+
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- =========================
+        Loader
+    ========================== -->
+
+    <div id="loader" class="loader">
+
+        <div class="spinner"></div>
+
+    </div>
+
+    <!-- =========================
+        Weather Card
+    ========================== -->
+
+    <section class="weather-container">
+
+        <div class="weather-card">
+
+            <img
+                id="weatherIcon"
+                src=""
+                alt="Weather Icon">
+
+            <h2 id="cityName">
+
+                Search a City
+
+            </h2>
+
+            <h1 id="temperature">
+
+                --
+
+            </h1>
+
+            <p id="description">
+
+                Weather Description
+
+            </p>
+
+            <p id="lastUpdated">
+
+                Last Updated : --
+
+            </p>
+
+            <div class="weather-details">
+
+                <div class="detail">
+
+                    <i class="fa-solid fa-temperature-half"></i>
+
+                    <span>Feels Like</span>
+
+                    <strong id="feelsLike">
+
+                        --
+
+                    </strong>
+
+                </div>
+
+                <div class="detail">
+
+                    <i class="fa-solid fa-droplet"></i>
+
+                    <span>Humidity</span>
+
+                    <strong id="humidity">
+
+                        --
+
+                    </strong>
+
+                </div>
+
+                <div class="detail">
+
+                    <i class="fa-solid fa-wind"></i>
+
+                    <span>Wind Speed</span>
+
+                    <strong id="wind">
+
+                        --
+
+                    </strong>
+
+                </div>
+
+                <div class="detail">
+
+                    <i class="fa-solid fa-earth-asia"></i>
+
+                    <span>Country</span>
+
+                    <strong id="country">
+
+                        --
+
+                    </strong>
+
+                </div>
+                                <div class="detail">
+
+                    <i class="fa-solid fa-gauge-high"></i>
+
+                    <span>Pressure</span>
+
+                    <strong id="pressure">
+
+                        --
+
+                    </strong>
+
+                </div>
+
+                <div class="detail">
+
+                    <i class="fa-solid fa-eye"></i>
+
+                    <span>Visibility</span>
+
+                    <strong id="visibility">
+
+                        --
+
+                    </strong>
+
+                </div>
+
+                <div class="detail">
+
+                    <i class="fa-solid fa-temperature-arrow-down"></i>
+
+                    <span>Min Temperature</span>
+
+                    <strong id="tempMin">
+
+                        --
+
+                    </strong>
+
+                </div>
+
+                <div class="detail">
+
+                    <i class="fa-solid fa-temperature-arrow-up"></i>
+
+                    <span>Max Temperature</span>
+
+                    <strong id="tempMax">
+
+                        --
+
+                    </strong>
+
+                </div>
+
+                <div class="detail">
+
+                    <i class="fa-solid fa-sun"></i>
+
+                    <span>Sunrise</span>
+
+                    <strong id="sunrise">
+
+                        --
+
+                    </strong>
+
+                </div>
+
+                <div class="detail">
+
+                    <i class="fa-solid fa-moon"></i>
+
+                    <span>Sunset</span>
+
+                    <strong id="sunset">
+
+                        --
+
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- =========================
+        Recent Searches
+    ========================== -->
+
+    <section class="history-section">
+
+        <div class="history-box">
+
+            <h2>
+
+                <i class="fa-solid fa-clock-rotate-left"></i>
+
+                Recent Searches
+
+            </h2>
+
+            <div id="history" class="history-list">
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- =========================
+        Footer
+    ========================== -->
+
+    <footer>
+
+        <p>
+
+            © 2026 TechNova Solution 
+
+        </p>
+
+    </footer>
+
+    <script src="js/weather.js"></script>
+
+</body>
+
+</html>             
