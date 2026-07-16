@@ -1,5 +1,5 @@
-#ApexPlanet Web Development Internship – Task 3 
-#💼 TechNova Solutions – Responsive Multi-Page Business Website
+# ApexPlanet Web Development Internship – Task 3 
+# 💼 TechNova Solutions – Responsive Multi-Page Business Website
 # 🌟 Smart Productivity Hub
 
 A modern and responsive web application built using **HTML5, CSS3, and JavaScript**. This project combines a **Weather Dashboard** and **Smart Todo Manager** into one productivity website with a clean user interface, responsive design, and interactive features.
